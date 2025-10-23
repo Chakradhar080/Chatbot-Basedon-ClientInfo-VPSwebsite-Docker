@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - VPS Cloud</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-server"></i> VPS Cloud
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html"><i class="fas fa-tachometer-alt me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i> <span id="userName">User</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" id="profileLink"><i class="fas fa-user me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="javascript:logout();"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-12">
+                <!-- Welcome Banner -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h2 class="card-title mb-0">Welcome back, <span id="dashboardUserName">User</span>!</h2>
+                                <p class="card-text text-muted mb-0">Manage your VPS services and monitor your infrastructure</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createInstanceModal">
+                                    <i class="fas fa-plus me-1"></i> Create Instance
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Overview Section -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 id="totalInstances">0</h4>
+                                        <p class="mb-0">Total Instances</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="fas fa-server fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 id="runningInstances">0</h4>
+                                        <p class="mb-0">Running</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="fas fa-play-circle fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 id="stoppedInstances">0</h4>
+                                        <p class="mb-0">Stopped</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="fas fa-pause-circle fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-info text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 id="pendingInstances">0</h4>
+                                        <p class="mb-0">Pending</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="fas fa-clock fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Resource Usage Section -->
+                <div class="row mb-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-title">CPU Usage</h6>
+                                <div class="d-flex justify-content-between mb-1">
+                                    <small>Overall</small>
+                                    <small><span id="cpuUsage">0</span>%</small>
+                                </div>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 0%" id="cpuUsageBar"></div>
+                                </div>
+                                <div class="mt-2">
+                                    <small class="text-muted">Highest: <span id="cpuMax">0</span>%</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-title">Memory Usage</h6>
+                                <div class="d-flex justify-content-between mb-1">
+                                    <small>Overall</small>
+                                    <small><span id="memoryUsage">0</span>%</small>
+                                </div>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 0%" id="memoryUsageBar"></div>
+                                </div>
+                                <div class="mt-2">
+                                    <small class="text-muted">Used: <span id="memoryUsed">0</span>GB</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-title">Storage Usage</h6>
+                                <div class="d-flex justify-content-between mb-1">
+                                    <small>Overall</small>
+                                    <small><span id="storageUsage">0</span>%</small>
+                                </div>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 0%" id="storageUsageBar"></div>
+                                </div>
+                                <div class="mt-2">
+                                    <small class="text-muted">Used: <span id="storageUsed">0</span>GB</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Tabs -->
+                <ul class="nav nav-tabs mb-4" id="dashboardTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="instances-tab" data-bs-toggle="tab" data-bs-target="#instances-content" type="button" role="tab">
+                            <i class="fas fa-server me-1"></i> My Instances
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="billing-tab" data-bs-toggle="tab" data-bs-target="#billing-content" type="button" role="tab">
+                            <i class="fas fa-credit-card me-1"></i> Billing
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="plans-tab" data-bs-toggle="tab" data-bs-target="#plans-content" type="button" role="tab">
+                            <i class="fas fa-shopping-cart me-1"></i> Plans
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content" id="dashboardTabContent">
+                    <!-- VPS Instances Tab -->
+                    <div class="tab-pane fade show active" id="instances-content" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h3><i class="fas fa-server me-2"></i>All VPS Instances</h3>
+                                <div class="d-flex">
+                                    <select class="form-select me-2" id="instancesFilter" style="width: auto;">
+                                        <option value="all">All Status</option>
+                                        <option value="running">Running</option>
+                                        <option value="stopped">Stopped</option>
+                                        <option value="pending">Pending</option>
+                                    </select>
+                                    <button class="btn btn-outline-secondary me-2" id="refreshInstances">
+                                        <i class="fas fa-sync-alt"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Instance Name</th>
+                                                <th>IP Address</th>
+                                                <th>Status</th>
+                                                <th>Plan</th>
+                                                <th>Resources</th>
+                                                <th>Created</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="instancesTableBody">
+                                            <!-- Instances will be loaded here dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div id="noInstances" class="text-center py-4" style="display: none;">
+                                    <i class="fas fa-server fa-3x text-muted mb-3"></i>
+                                    <h5>No VPS instances found</h5>
+                                    <p class="text-muted">Create your first VPS instance to get started</p>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createInstanceModal">
+                                        Create Instance
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Billing Tab -->
+                    <div class="tab-pane fade" id="billing-content" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h3><i class="fas fa-credit-card me-2"></i>Account Billing</h3>
+                                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#paymentMethodModal">
+                                    <i class="fas fa-plus me-1"></i> Add Payment Method
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <div class="card bg-light">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Current Plan</h5>
+                                                <p class="card-text" id="currentPlanInfo">No active subscription</p>
+                                                <p class="text-muted" id="planExpiry">Plan expires: N/A</p>
+                                                <button class="btn btn-outline-primary btn-sm" id="changePlanBtn">Change Plan</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card bg-light">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Current Billing Cycle</h5>
+                                                <p class="card-text">Next payment: <span id="nextPayment">$0.00</span></p>
+                                                <p class="card-text">Payment date: <span id="paymentDate">N/A</span></p>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar" role="progressbar" style="width: 0%" id="billingCycleProgress"></div>
+                                                </div>
+                                                <small class="text-muted" id="billingCycleText">0% through billing cycle</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4>Payment Methods</h4>
+                                <div class="row mb-4" id="paymentMethodsContainer">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card h-100">
+                                            <div class="card-body text-center">
+                                                <i class="fab fa-cc-visa fa-3x text-primary mb-2"></i>
+                                                <h6>Visa ending in 4242</h6>
+                                                <p class="text-muted">Expires 12/2025</p>
+                                                <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card h-100 border-dashed text-center p-3">
+                                            <div class="card-body">
+                                                <i class="fas fa-plus fa-2x text-muted mb-2"></i>
+                                                <p class="text-muted">Add new payment method</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4>Recent Invoices</h4>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Invoice #</th>
+                                                <th>Date</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="invoicesTableBody">
+                                            <tr>
+                                                <td>INV-001</td>
+                                                <td>Oct 15, 2023</td>
+                                                <td>$25.00</td>
+                                                <td><span class="badge bg-success">Paid</span></td>
+                                                <td><button class="btn btn-sm btn-outline-primary">View</button></td>
+                                            </tr>
+                                            <tr>
+                                                <td>INV-002</td>
+                                                <td>Sep 15, 2023</td>
+                                                <td>$25.00</td>
+                                                <td><span class="badge bg-success">Paid</span></td>
+                                                <td><button class="btn btn-sm btn-outline-primary">View</button></td>
+                                            </tr>
+                                            <tr>
+                                                <td>INV-003</td>
+                                                <td>Aug 15, 2023</td>
+                                                <td>$25.00</td>
+                                                <td><span class="badge bg-success">Paid</span></td>
+                                                <td><button class="btn btn-sm btn-outline-primary">View</button></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plans Tab -->
+                    <div class="tab-pane fade" id="plans-content" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-shopping-cart me-2"></i>Subscription Plans</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted">Choose the perfect plan for your needs:</p>
+                                <div class="row">
+                                    <div class="col-md-4 mb-4">
+                                        <div class="card h-100 shadow-sm">
+                                            <div class="card-header text-center bg-primary text-white">
+                                                <h4>Basic</h4>
+                                                <div class="text-white-50">Perfect for small projects</div>
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title text-center">$10<span class="text-muted">/month</span></h5>
+                                                <ul class="list-unstyled mt-3">
+                                                    <li><i class="fas fa-microchip text-primary me-2"></i> 1 vCPU</li>
+                                                    <li><i class="fas fa-memory text-primary me-2"></i> 2 GB RAM</li>
+                                                    <li><i class="fas fa-hdd text-primary me-2"></i> 30 GB SSD</li>
+                                                    <li><i class="fas fa-bolt text-primary me-2"></i> 1 TB Bandwidth</li>
+                                                    <li><i class="fas fa-clock text-primary me-2"></i> 99.9% Uptime</li>
+                                                </ul>
+                                                <button class="btn btn-primary w-100" onclick="purchasePlan('basic')">Buy Now</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-4">
+                                        <div class="card h-100 shadow-sm border border-primary">
+                                            <div class="card-header text-center bg-primary text-white">
+                                                <h4>Professional</h4>
+                                                <div class="text-white-50">Ideal for growing businesses</div>
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title text-center">$25<span class="text-muted">/month</span></h5>
+                                                <ul class="list-unstyled mt-3">
+                                                    <li><i class="fas fa-microchip text-primary me-2"></i> 2 vCPU</li>
+                                                    <li><i class="fas fa-memory text-primary me-2"></i> 4 GB RAM</li>
+                                                    <li><i class="fas fa-hdd text-primary me-2"></i> 60 GB SSD</li>
+                                                    <li><i class="fas fa-bolt text-primary me-2"></i> 2 TB Bandwidth</li>
+                                                    <li><i class="fas fa-shield-alt text-primary me-2"></i> Enhanced Security</li>
+                                                </ul>
+                                                <button class="btn btn-primary w-100" onclick="purchasePlan('professional')">Buy Now</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-4">
+                                        <div class="card h-100 shadow-sm">
+                                            <div class="card-header text-center bg-primary text-white">
+                                                <h4>Enterprise</h4>
+                                                <div class="text-white-50">For high-performance needs</div>
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title text-center">$50<span class="text-muted">/month</span></h5>
+                                                <ul class="list-unstyled mt-3">
+                                                    <li><i class="fas fa-microchip text-primary me-2"></i> 4 vCPU</li>
+                                                    <li><i class="fas fa-memory text-primary me-2"></i> 8 GB RAM</li>
+                                                    <li><i class="fas fa-hdd text-primary me-2"></i> 120 GB SSD</li>
+                                                    <li><i class="fas fa-bolt text-primary me-2"></i> 5 TB Bandwidth</li>
+                                                    <li><i class="fas fa-headset text-primary me-2"></i> 24/7 Support</li>
+                                                </ul>
+                                                <button class="btn btn-primary w-100" onclick="purchasePlan('enterprise')">Buy Now</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Method Modal -->
+    <div class="modal fade" id="paymentMethodModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Payment Method</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="paymentMethodForm">
+                        <div class="mb-3">
+                            <label for="cardNumber" class="form-label">Card Number</label>
+                            <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="expiryDate" class="form-label">Expiry Date</label>
+                                    <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="cvv" class="form-label">CVV</label>
+                                    <input type="text" class="form-control" id="cvv" placeholder="123" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cardName" class="form-label">Name on Card</label>
+                            <input type="text" class="form-control" id="cardName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="billingAddress" class="form-label">Billing Address</label>
+                            <textarea class="form-control" id="billingAddress" rows="2" required></textarea>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="defaultPayment">
+                            <label class="form-check-label" for="defaultPayment">
+                                Make this my default payment method
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Add Payment Method</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Instance Modal -->
+    <div class="modal fade" id="createInstanceModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New VPS Instance</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="createInstanceForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="instanceName" class="form-label">Instance Name</label>
+                                    <input type="text" class="form-control" id="instanceName" placeholder="e.g. my-web-server" required>
+                                    <div class="form-text">Choose a descriptive name for your instance</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="instanceRegion" class="form-label">Region</label>
+                                    <select class="form-control" id="instanceRegion" required>
+                                        <option value="">Select a region</option>
+                                        <option value="us-east">US East (Virginia)</option>
+                                        <option value="us-west">US West (California)</option>
+                                        <option value="eu-west">EU West (Ireland)</option>
+                                        <option value="ap-south">AP South (Mumbai)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="instancePlan" class="form-label">Select Plan</label>
+                            <div class="row" id="planSelection">
+                                <div class="col-md-4 mb-2">
+                                    <div class="card plan-option" data-plan="basic">
+                                        <div class="card-body text-center p-3">
+                                            <h6>Basic</h6>
+                                            <p class="text-muted mb-1">1 vCPU, 2GB RAM</p>
+                                            <p class="text-primary mb-0">$10/month</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <div class="card plan-option" data-plan="professional">
+                                        <div class="card-body text-center p-3">
+                                            <h6>Professional</h6>
+                                            <p class="text-muted mb-1">2 vCPU, 4GB RAM</p>
+                                            <p class="text-primary mb-0">$25/month</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <div class="card plan-option" data-plan="enterprise">
+                                        <div class="card-body text-center p-3">
+                                            <h6>Enterprise</h6>
+                                            <p class="text-muted mb-1">4 vCPU, 8GB RAM</p>
+                                            <p class="text-primary mb-0">$50/month</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="instancePlan" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Operating System</label>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check form-check-card">
+                                        <input class="form-check-input" type="radio" name="os" id="ubuntu" value="ubuntu" checked>
+                                        <label class="form-check-label" for="ubuntu">
+                                            <div class="card h-100 text-center">
+                                                <div class="card-body p-2">
+                                                    <i class="fab fa-ubuntu fa-2x text-primary mb-2"></i>
+                                                    <h6>Ubuntu 20.04 LTS</h6>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-check form-check-card">
+                                        <input class="form-check-input" type="radio" name="os" id="centos" value="centos">
+                                        <label class="form-check-label" for="centos">
+                                            <div class="card h-100 text-center">
+                                                <div class="card-body p-2">
+                                                    <i class="fas fa-server fa-2x text-warning mb-2"></i>
+                                                    <h6>CentOS 8</h6>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-check form-check-card">
+                                        <input class="form-check-input" type="radio" name="os" id="debian" value="debian">
+                                        <label class="form-check-label" for="debian">
+                                            <div class="card h-100 text-center">
+                                                <div class="card-body p-2">
+                                                    <i class="fab fa-linux fa-2x text-danger mb-2"></i>
+                                                    <h6>Debian 11</h6>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="instanceSSHKey" class="form-label">SSH Key (Optional)</label>
+                            <textarea class="form-control" id="instanceSSHKey" rows="3" placeholder="Paste your public SSH key here..."></textarea>
+                            <div class="form-text">Add your SSH public key for secure access</div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100">Create Instance</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Chatbot Button -->
+    <button id="chatbotToggle" class="btn btn-primary chatbot-toggle glow" title="VPS Support Assistant">
+        <i class="fas fa-comment-dots"></i>
+        <span>Ask Bot</span>
+    </button>
+    
+    <!-- Chatbot Modal -->
+    <div class="modal fade" id="chatbotModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content chatbot-modal">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-robot me-2"></i>VPS Support Assistant
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="chatbot-container">
+                        <!-- Chat messages will appear here -->
+                        <div id="chatMessages" class="chat-messages">
+                            <div class="message bot-message">
+                                <div class="message-header">
+                                    <i class="fas fa-robot me-1"></i> Support Agent
+                                </div>
+                                <div class="message-content">
+                                    Hello! I'm your VPS Support Assistant. How can I help you today?<br><br>
+                                    You can ask me about:<br>
+                                    • Your VPS instances<br>
+                                    • Technical specifications<br>
+                                    • Account management<br>
+                                    • Billing inquiries
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Chat input -->
+                        <div class="chat-input-area">
+                            <form id="chatForm" class="d-flex">
+                                <input type="text" id="chatInput" class="form-control" placeholder="Type your question here..." autocomplete="off">
+                                <button type="submit" class="btn btn-primary ms-2">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                            <div class="chat-hints mt-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-lightbulb me-1"></i> 
+                                    Examples: "List my VPS instances" or "What is my current plan?"
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="chatbot.js"></script>
+    
+    <script>
+        // Enhanced chatbot functionality with advanced effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatbotToggle = document.getElementById('chatbotToggle');
+            if (chatbotToggle) {
+                // Add advanced effects to the button
+                chatbotToggle.classList.add('glow');
+                
+                // Periodically add/remove effects for attention
+                setInterval(() => {
+                    chatbotToggle.classList.remove('glow');
+                    setTimeout(() => {
+                        chatbotToggle.classList.add('glow');
+                    }, 100);
+                }, 10000); // Every 10 seconds
+                
+                // Add advanced hover effects
+                chatbotToggle.addEventListener('mouseenter', function() {
+                    this.classList.add('hyper-glow');
+                    this.style.transform = 'translateY(-10px) scale(1.1)';
+                });
+                
+                chatbotToggle.addEventListener('mouseleave', function() {
+                    this.classList.remove('hyper-glow');
+                    this.style.transform = 'translateY(-8px) scale(1.08)';
+                });
+                
+                // Add event listener for chatbot toggle button
+                chatbotToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const chatbotModalElement = document.getElementById('chatbotModal');
+                    const chatbotModal = bootstrap.Modal.getInstance(chatbotModalElement) || new bootstrap.Modal(chatbotModalElement);
+                    
+                    // Toggle: if modal is already shown, hide it; otherwise show it
+                    if (chatbotModalElement.classList.contains('show')) {
+                        chatbotModal.hide();
+                    } else {
+                        chatbotModal.show();
+                    }
+                });
+            } else {
+                console.error('Chatbot toggle button not found');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+version: '3.8'
+
+services:
+  # MongoDB service for chat transcripts and other data
+  mongo:
+    image: mongo:6.0
+    container_name: vps_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
+    networks:
+      - vps_network
+
+  # MCP server service (handles database operations and LLM integration)
+  mcp_server:
+    build: .
+    container_name: vps_mcp
+    ports:
+      - "8001:8001"
+    environment:
+      - MONGODB_URL=mongodb://mongo:27017/vps_mcp_db
+      - OLLAMA_HOST=host.docker.internal:11434  # For Windows
+      - OLLAMA_MODEL=llama3
+    depends_on:
+      - mongo
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - vps_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # For Linux compatibility
+    command: >
+      sh -c "python -c 'import scripts.insert_dummy_data; scripts.insert_dummy_data.insert_dummy_data();' &&
+             python -m uvicorn mcp_server.server:app --host 0.0.0.0 --port 8001"
+
+  # Main application service
+  backend:
+    build: .
+    container_name: vps_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URL=mongodb://mongo:27017/vps_mcp_db
+      - OLLAMA_HOST=host.docker.internal:11434  # For Windows
+      - MCP_SERVER_URL=http://mcp_server:8001  # Internal service communication
+    depends_on:
+      - mongo
+      - mcp_server
+    volumes:
+      # Mount the host's Docker socket for potential containerization features
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - vps_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # For Linux compatibility
+    command: >
+      sh -c "python -c 'import scripts.insert_dummy_data; scripts.insert_dummy_data.insert_dummy_data();' &&
+             python -m uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  # Frontend service
+  frontend:
+    image: nginx:alpine
+    container_name: vps_frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    depends_on:
+      - backend
+    networks:
+      - vps_network
+    environment:
+      - NGINX_PORT=80
+
+volumes:
+  mongo_data:
+
+networks:
+  vps_network:
+    driver: bridge

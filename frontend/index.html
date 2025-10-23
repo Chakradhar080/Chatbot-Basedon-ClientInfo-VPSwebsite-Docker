@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPS Cloud - High Performance Virtual Private Servers</title>
+    <meta name="description" content="Enterprise-grade VPS hosting with 99.9% uptime, SSD storage, and 24/7 support. Deploy cloud servers in seconds.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-server me-2"></i>
+                <span class="fw-bold">VPS Cloud</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features"><i class="fas fa-star me-1"></i> Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing"><i class="fas fa-tags me-1"></i> Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials"><i class="fas fa-comments me-1"></i> Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq"><i class="fas fa-question-circle me-1"></i> FAQ</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="fas fa-sign-in-alt me-1"></i> Login
+                    </button>
+                    <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#registerModal">
+                        <i class="fas fa-user-plus me-1"></i> Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-gradient-primary text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-3 fw-bold mb-4">High-Performance VPS Hosting</h1>
+                    <p class="lead mb-4 fs-4">Deploy powerful virtual private servers in seconds with 99.9% uptime guarantee. Perfect for websites, applications, and development environments.</p>
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <button class="btn btn-light btn-lg px-4 py-3" data-bs-toggle="modal" data-bs-target="#registerModal">
+                            <i class="fas fa-rocket me-2"></i>Get Started Free
+                        </button>
+                        <button class="btn btn-outline-light btn-lg px-4 py-3" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+                    </div>
+                    <div class="d-flex flex-wrap gap-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <span>30-Day Money Back Guarantee</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <span>Free Migration</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="VPS Server Infrastructure" class="img-fluid rounded shadow-lg">
+                        <div class="position-absolute bottom-0 start-0 m-3 bg-white text-dark p-3 rounded shadow">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-server text-primary me-2"></i>
+                                <div>
+                                    <div class="fw-bold">10,000+</div>
+                                    <small>Servers Deployed</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="position-absolute top-0 end-0 m-3 bg-primary text-white p-3 rounded shadow">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-shield-alt me-2"></i>
+                                <div>
+                                    <div class="fw-bold">99.9%</div>
+                                    <small>Uptime</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="py-4 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-6 col-md-3 text-center mb-3 mb-md-0">
+                    <i class="fab fa-linux fa-2x text-muted mb-2"></i>
+                    <p class="mb-0">Linux Support</p>
+                </div>
+                <div class="col-6 col-md-3 text-center mb-3 mb-md-0">
+                    <i class="fab fa-windows fa-2x text-muted mb-2"></i>
+                    <p class="mb-0">Windows Ready</p>
+                </div>
+                <div class="col-6 col-md-3 text-center mb-3 mb-md-0">
+                    <i class="fas fa-shield-alt fa-2x text-muted mb-2"></i>
+                    <p class="mb-0">DDoS Protected</p>
+                </div>
+                <div class="col-6 col-md-3 text-center mb-3 mb-md-0">
+                    <i class="fas fa-bolt fa-2x text-muted mb-2"></i>
+                    <p class="mb-0">SSD Storage</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5 mb-3">Why Choose Our VPS Services</h2>
+                <p class="text-muted fs-5">Powerful features designed for businesses of all sizes</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="feature-icon bg-primary text-white rounded-circle mx-auto mb-4">
+                                <i class="fas fa-bolt fa-2x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">High Performance</h5>
+                            <p class="card-text">SSD storage, premium hardware, and optimized networks for maximum speed and reliability.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="feature-icon bg-primary text-white rounded-circle mx-auto mb-4">
+                                <i class="fas fa-shield-alt fa-2x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Enterprise Security</h5>
+                            <p class="card-text">DDoS protection, firewalls, and regular security updates to keep your data safe.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="feature-icon bg-primary text-white rounded-circle mx-auto mb-4">
+                                <i class="fas fa-headset fa-2x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">24/7 Expert Support</h5>
+                            <p class="card-text">Our expert team is available around the clock to assist with any technical issues.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="feature-icon bg-primary text-white rounded-circle mx-auto mb-4">
+                                <i class="fas fa-sync-alt fa-2x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Easy Scaling</h5>
+                            <p class="card-text">Scale your resources up or down instantly as your needs change.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="feature-icon bg-primary text-white rounded-circle mx-auto mb-4">
+                                <i class="fas fa-globe fa-2x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Global Data Centers</h5>
+                            <p class="card-text">Deploy your servers in multiple locations worldwide for optimal performance.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="feature-icon bg-primary text-white rounded-circle mx-auto mb-4">
+                                <i class="fas fa-code fa-2x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Developer Friendly</h5>
+                            <p class="card-text">API access, one-click installs, and extensive documentation for developers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5 mb-3">Simple, Transparent Pricing</h2>
+                <p class="text-muted fs-5">Choose the perfect plan for your needs. All plans include 24/7 support.</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-header text-center bg-primary text-white">
+                            <h4>Basic</h4>
+                            <div class="text-white-50">Perfect for small projects</div>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title text-center">$10<span class="text-muted">/month</span></h3>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-microchip text-primary me-2"></i> <strong>1 vCPU</strong></li>
+                                <li class="mb-2"><i class="fas fa-memory text-primary me-2"></i> <strong>2 GB RAM</strong></li>
+                                <li class="mb-2"><i class="fas fa-hdd text-primary me-2"></i> <strong>30 GB SSD</strong></li>
+                                <li class="mb-2"><i class="fas fa-bolt text-primary me-2"></i> <strong>1 TB Bandwidth</strong></li>
+                                <li class="mb-2"><i class="fas fa-clock text-primary me-2"></i> 99.9% Uptime</li>
+                                <li class="mb-2"><i class="fas fa-shield-alt text-primary me-2"></i> Basic Security</li>
+                            </ul>
+                            <button class="btn btn-primary w-100" onclick="showLoginModal()">Get Started</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-lg border-0 border-primary border-2 position-relative">
+                        <div class="position-absolute top-0 start-50 translate-middle bg-primary text-white px-3 py-1 rounded-pill">
+                            <small>MOST POPULAR</small>
+                        </div>
+                        <div class="card-header text-center bg-primary text-white">
+                            <h4>Professional</h4>
+                            <div class="text-white-50">Ideal for growing businesses</div>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title text-center">$25<span class="text-muted">/month</span></h3>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-microchip text-primary me-2"></i> <strong>2 vCPU</strong></li>
+                                <li class="mb-2"><i class="fas fa-memory text-primary me-2"></i> <strong>4 GB RAM</strong></li>
+                                <li class="mb-2"><i class="fas fa-hdd text-primary me-2"></i> <strong>60 GB SSD</strong></li>
+                                <li class="mb-2"><i class="fas fa-bolt text-primary me-2"></i> <strong>2 TB Bandwidth</strong></li>
+                                <li class="mb-2"><i class="fas fa-clock text-primary me-2"></i> 99.9% Uptime</li>
+                                <li class="mb-2"><i class="fas fa-shield-alt text-primary me-2"></i> <strong>Enhanced Security</strong></li>
+                            </ul>
+                            <button class="btn btn-primary w-100" onclick="showLoginModal()">Get Started</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-header text-center bg-primary text-white">
+                            <h4>Enterprise</h4>
+                            <div class="text-white-50">For high-performance needs</div>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title text-center">$50<span class="text-muted">/month</span></h3>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-microchip text-primary me-2"></i> <strong>4 vCPU</strong></li>
+                                <li class="mb-2"><i class="fas fa-memory text-primary me-2"></i> <strong>8 GB RAM</strong></li>
+                                <li class="mb-2"><i class="fas fa-hdd text-primary me-2"></i> <strong>120 GB SSD</strong></li>
+                                <li class="mb-2"><i class="fas fa-bolt text-primary me-2"></i> <strong>5 TB Bandwidth</strong></li>
+                                <li class="mb-2"><i class="fas fa-clock text-primary me-2"></i> 99.9% Uptime</li>
+                                <li class="mb-2"><i class="fas fa-headset text-primary me-2"></i> <strong>24/7 Premium Support</strong></li>
+                            </ul>
+                            <button class="btn btn-primary w-100" onclick="showLoginModal()">Get Started</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5 mb-3">What Our Customers Say</h2>
+                <p class="text-muted fs-5">Join thousands of satisfied customers worldwide</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex mb-3">
+                                <div class="text-warning me-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="card-text">"The performance and reliability of VPS Cloud have been exceptional. Our website load times improved by 60% after migrating."</p>
+                            <div class="d-flex align-items-center">
+                                <div class="ms-3">
+                                    <h6 class="mb-0">Sarah Johnson</h6>
+                                    <small class="text-muted">CTO, TechStart Inc.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex mb-3">
+                                <div class="text-warning me-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="card-text">"Customer support is outstanding. They helped us migrate seamlessly and are always available when we need assistance."</p>
+                            <div class="d-flex align-items-center">
+                                <div class="ms-3">
+                                    <h6 class="mb-0">Michael Chen</h6>
+                                    <small class="text-muted">DevOps Lead, Cloud Solutions</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex mb-3">
+                                <div class="text-warning me-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                            <p class="card-text">"The flexibility to scale resources on-demand has been crucial for our growing e-commerce business. Highly recommended!"</p>
+                            <div class="d-flex align-items-center">
+                                <div class="ms-3">
+                                    <h6 class="mb-0">Emma Rodriguez</h6>
+                                    <small class="text-muted">Founder, ShopEasy</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5 mb-3">Frequently Asked Questions</h2>
+                <p class="text-muted fs-5">Everything you need to know about our VPS services</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    What is a VPS and how is it different from shared hosting?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    A VPS (Virtual Private Server) provides you with dedicated resources within a shared environment. Unlike shared hosting where resources are divided among many users, a VPS gives you guaranteed CPU, RAM, and storage. This results in better performance, security, and control.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Can I upgrade my plan later?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, you can easily upgrade your plan at any time through your customer portal. The upgrade process is seamless and typically takes just a few minutes with zero downtime.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Do you offer a money-back guarantee?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Absolutely! We offer a 30-day money-back guarantee on all our VPS plans. If you're not satisfied with our service for any reason, simply contact our support team within 30 days for a full refund.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="accordion" id="faqAccordion2">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    How long does it take to set up a VPS?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion2">
+                                <div class="accordion-body">
+                                    Your VPS is typically ready within minutes of signing up. Once payment is processed, you'll receive login credentials and can start configuring your server immediately.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    What operating systems do you support?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion2">
+                                <div class="accordion-body">
+                                    We support a wide range of operating systems including Ubuntu, CentOS, Debian, Fedora, and Windows Server. You can choose your preferred OS during the setup process.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                    Is there a setup fee?
+                                </button>
+                            </h2>
+                            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion2">
+                                <div class="accordion-body">
+                                    No, there are no setup fees for any of our VPS plans. You only pay the monthly or annual price listed on our website.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="display-5 fw-bold mb-3">Ready to Get Started?</h2>
+                    <p class="fs-5 mb-lg-0">Join thousands of satisfied customers and experience the power of enterprise-grade VPS hosting.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <button class="btn btn-light btn-lg px-4 py-3" data-bs-toggle="modal" data-bs-target="#registerModal">
+                        <i class="fas fa-rocket me-2"></i>Create Your Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-server me-2"></i>VPS Cloud
+                    </h5>
+                    <p>Enterprise-grade VPS hosting with 99.9% uptime, SSD storage, and 24/7 support.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h6 class="fw-bold mb-3">Services</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light">VPS Hosting</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">Cloud Servers</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">Dedicated Servers</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">Managed Services</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h6 class="fw-bold mb-3">Company</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">Careers</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">Blog</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h6 class="fw-bold mb-3">Contact Info</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> support@vpscloud.com</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Tech Street, Silicon Valley, CA</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2025 VPS Cloud. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light me-3">Terms of Service</a>
+                    <a href="#" class="text-light me-3">Privacy Policy</a>
+                    <a href="#" class="text-light">SLA Agreement</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-sign-in-alt me-2"></i>Login to Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginUsername" class="form-label">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" id="loginUsername" placeholder="Enter your username" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+                            </div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">
+                                Remember me
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p><a href="#" class="text-decoration-none">Forgot your password?</a></p>
+                        <p>Don't have an account? <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#registerModal">Sign up</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>Create New Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="registerUsername" class="form-label">Username</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                    <input type="text" class="form-control" id="registerUsername" placeholder="Choose a username" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="registerEmail" class="form-label">Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                    <input type="email" class="form-control" id="registerEmail" placeholder="your@email.com" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="registerPassword" class="form-label">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                    <input type="password" class="form-control" id="registerPassword" placeholder="At least 6 characters" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="registerConfirmPassword" class="form-label">Confirm Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                    <input type="password" class="form-control" id="registerConfirmPassword" placeholder="Confirm your password" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Optional: Select initial plan during signup -->
+                        <div class="mb-3">
+                            <label class="form-label">Start with a plan? (Optional)</label>
+                            <div class="row">
+                                <div class="col-md-4 mb-2">
+                                    <div class="form-check form-check-card">
+                                        <input class="form-check-input" type="radio" name="initialPlan" id="planBasic" value="basic">
+                                        <label class="form-check-label" for="planBasic">
+                                            <div class="card h-100 text-center">
+                                                <div class="card-body p-2">
+                                                    <h6>Basic</h6>
+                                                    <p class="text-muted mb-1">1 vCPU, 2GB RAM</p>
+                                                    <p class="text-primary mb-0">$10/month</p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <div class="form-check form-check-card">
+                                        <input class="form-check-input" type="radio" name="initialPlan" id="planProfessional" value="professional" checked>
+                                        <label class="form-check-label" for="planProfessional">
+                                            <div class="card h-100 text-center border-primary">
+                                                <div class="card-body p-2">
+                                                    <h6>Professional</h6>
+                                                    <p class="text-muted mb-1">2 vCPU, 4GB RAM</p>
+                                                    <p class="text-primary mb-0">$25/month</p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <div class="form-check form-check-card">
+                                        <input class="form-check-input" type="radio" name="initialPlan" id="planEnterprise" value="enterprise">
+                                        <label class="form-check-label" for="planEnterprise">
+                                            <div class="card h-100 text-center">
+                                                <div class="card-body p-2">
+                                                    <h6>Enterprise</h6>
+                                                    <p class="text-muted mb-1">4 vCPU, 8GB RAM</p>
+                                                    <p class="text-primary mb-0">$50/month</p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="termsAgree" required>
+                            <label class="form-check-label" for="termsAgree">
+                                I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 btn-lg">
+                            <i class="fas fa-user-plus me-2"></i>Register & Continue
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p>Already have an account? <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    
+
+    
+    <!-- Floating Chatbot Button -->
+    <button id="chatbotToggle" class="btn btn-primary chatbot-toggle glow" title="VPS Support Assistant">
+        <i class="fas fa-comment-dots"></i>
+        <span>Ask Bot</span>
+    </button>
+    
+    <!-- Chatbot Modal -->
+    <div class="modal fade" id="chatbotModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content chatbot-modal">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-robot me-2"></i>VPS Support Assistant
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="chatbot-container">
+                        <!-- Chat messages will appear here -->
+                        <div id="chatMessages" class="chat-messages">
+                            <div class="message bot-message">
+                                <div class="message-header">
+                                    <i class="fas fa-robot me-1"></i> Support Agent
+                                </div>
+                                <div class="message-content">
+                                    Hello! I'm your VPS Support Assistant. How can I help you today?<br><br>
+                                    You can ask me about:<br>
+                                    • VPS plans and pricing<br>
+                                    • Technical specifications<br>
+                                    • Account management<br>
+                                    • Billing inquiries
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Chat input -->
+                        <div class="chat-input-area">
+                            <form id="chatForm" class="d-flex">
+                                <input type="text" id="chatInput" class="form-control" placeholder="Type your question here..." autocomplete="off">
+                                <button type="submit" class="btn btn-primary ms-2">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                            <div class="chat-hints mt-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-lightbulb me-1"></i> 
+                                    Examples: "What are the specs for the Professional plan?" or "How do I upgrade my VPS?"
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+    
+    <!-- Add glowing effect to chatbot button -->
+    <script>
+        // Apply glowing effect periodically to attract attention
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatbotToggle = document.getElementById('chatbotToggle');
+            if (chatbotToggle) {
+                // Add initial glow
+                chatbotToggle.classList.add('glow');
+                
+                // Periodically add/remove glow for attention
+                setInterval(() => {
+                    chatbotToggle.classList.remove('glow');
+                    setTimeout(() => {
+                        chatbotToggle.classList.add('glow');
+                    }, 100);
+                }, 8000); // Every 8 seconds
+                
+                // Add bounce effect on hover
+                chatbotToggle.addEventListener('mouseenter', function() {
+                    this.style.animation = 'bounce 0.6s ease';
+                    setTimeout(() => {
+                        this.style.animation = '';
+                    }, 600);
+                });
+            }
+        });
+        
+        // Add bounce animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {
+                    transform: translateY(0);
+                }
+                40% {
+                    transform: translateY(-10px);
+                }
+                60% {
+                    transform: translateY(-5px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

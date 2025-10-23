@@ -1,0 +1,889 @@
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Navigation */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') no-repeat center center;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.hero-section > .container {
+    position: relative;
+    z-index: 2;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* Features Section */
+.features-section {
+    padding: 5rem 0;
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Pricing Section */
+.pricing-section {
+    padding: 5rem 0;
+}
+
+.pricing-section .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pricing-section .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.pricing-section .card.border-primary {
+    border: 2px solid #0d6efd !important;
+}
+
+/* Testimonials Section */
+.testimonial-card {
+    border-left: 4px solid #0d6efd;
+}
+
+/* FAQ Section */
+.faq-section {
+    padding: 5rem 0;
+}
+
+/* Form card radio buttons */
+.form-check-card {
+    margin-bottom: 0;
+    position: relative;
+}
+
+.form-check-card .form-check-input {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    margin: 0;
+}
+
+.form-check-card .form-check-label {
+    display: block;
+    margin-bottom: 0;
+}
+
+/* Card styling for form elements */
+.form-check-card .card {
+    transition: all 0.3s;
+    cursor: pointer;
+    height: 100%;
+}
+
+.form-check-card .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.form-check-card input:checked + label .card {
+    border: 2px solid #0d6efd;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* Plan option styling */
+.plan-option {
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.plan-option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.plan-option.selected,
+.plan-option.active {
+    border: 2px solid #0d6efd !important;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* Border dashed for empty states */
+.border-dashed {
+    border: 2px dashed #dee2e6 !important;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.border-dashed:hover {
+    border-color: #0d6efd !important;
+    background-color: #f8f9ff;
+}
+
+/* Stats cards */
+.stats-card {
+    border-left: 4px solid #0d6efd;
+}
+
+/* Badge styling */
+.badge-running {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.badge-stopped {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.badge-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* Progress bar styling */
+.progress {
+    height: 10px;
+}
+
+/* Animation */
+.fade-in {
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Payment Page Specific Styles */
+.payment-method-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.crypto-option {
+    transition: all 0.3s;
+}
+
+.crypto-option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.tab-pane {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-form {
+    flex-grow: 1;
+}
+
+/* Form card radio buttons */
+.form-check-card {
+    margin-bottom: 0;
+    position: relative;
+}
+
+.form-check-card .form-check-input {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    margin: 0;
+}
+
+.form-check-card .form-check-label {
+    display: block;
+    margin-bottom: 0;
+}
+
+/* Card styling for form elements */
+.form-check-card .card {
+    transition: all 0.3s;
+    cursor: pointer;
+    height: 100%;
+}
+
+.form-check-card .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.form-check-card input:checked + label .card {
+    border: 2px solid #0d6efd;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* Plan option styling */
+.plan-option {
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.plan-option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.plan-option.selected,
+.plan-option.active {
+    border: 2px solid #0d6efd !important;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* Border dashed for empty states */
+.border-dashed {
+    border: 2px dashed #dee2e6 !important;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.border-dashed:hover {
+    border-color: #0d6efd !important;
+    background-color: #f8f9ff;
+}
+
+/* Stats cards */
+.stats-card {
+    border-left: 4px solid #0d6efd;
+}
+
+/* Badge styling */
+.badge-running {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.badge-stopped {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.badge-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* Progress bar styling */
+.progress {
+    height: 10px;
+}
+
+/* Animation */
+.fade-in {
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Payment Page Specific Styles */
+.payment-method-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.crypto-option {
+    transition: all 0.3s;
+}
+
+.crypto-option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.tab-pane {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-form {
+    flex-grow: 1;
+}
+
+/* Floating Chatbot Button - Enhanced & Attractive */
+.chatbot-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 180px;
+    height: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    z-index: 10000;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border-radius: 50px !important;
+    padding: 0 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    overflow: hidden;
+}
+
+.chatbot-toggle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: 0.5s;
+}
+
+.chatbot-toggle:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+}
+
+.chatbot-toggle:hover::before {
+    left: 100%;
+}
+
+.chatbot-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 5px rgba(102, 126, 234, 0.5), 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.chatbot-toggle:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.chatbot-toggle i {
+    font-size: 1.4rem;
+    animation: pulse 2s infinite;
+}
+
+.chatbot-toggle span {
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Pulsing animation for the icon */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Glowing effect for extra attraction */
+.chatbot-toggle.glow {
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+    to {
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4), 
+                    0 0 20px rgba(102, 126, 234, 0.6),
+                    0 0 30px rgba(102, 126, 234, 0.3);
+    }
+}
+
+/* Chatbot Modal */
+.chatbot-modal {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+}
+
+.chatbot-modal .modal-header {
+    border-bottom: none;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+
+
+/* Chatbot Container */
+.chatbot-container {
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+}
+
+/* Chat Messages Area */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Chat Input Area */
+.chat-input-area {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #dee2e6;
+    background-color: white;
+}
+
+/* Chat Messages */
+.message {
+    max-width: 85%;
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    animation: fadeInUp 0.3s ease-out;
+    position: relative;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-message {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.bot-message {
+    align-self: flex-start;
+    background-color: white;
+    border: 1px solid #e9ecef;
+    border-bottom-left-radius: 5px;
+}
+
+.message-header {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+}
+
+.user-message .message-header {
+    color: rgba(255,255,255,0.9);
+}
+
+.bot-message .message-header {
+    color: #0d6efd;
+}
+
+.message-content {
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.user-message .message-content {
+    color: white;
+}
+
+.bot-message .message-content {
+    color: #333;
+}
+
+/* Chat Input Form */
+#chatForm {
+    align-items: center;
+}
+
+#chatInput {
+    border-radius: 30px;
+    padding: 0.8rem 1.5rem;
+    border: 2px solid #e9ecef;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+#chatInput:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.3rem rgba(13, 110, 253, 0.25);
+}
+
+.chat-input-area button {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    border: none;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.chat-input-area button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Chat Hints */
+.chat-hints {
+    text-align: center;
+}
+
+.chat-hints small {
+    font-size: 0.85rem;
+}
+
+/* Loading indicator for chat */
+.chat-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #0d6efd;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Pulse animation for chatbot button */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .chatbot-toggle {
+        width: 170px;
+        height: 50px;
+        font-size: 0.95rem;
+        bottom: 20px;
+        right: 20px;
+        padding: 0 18px;
+    }
+    
+    .chatbot-toggle i {
+        font-size: 1.3rem;
+    }
+    
+    .chatbot-container {
+        height: 450px;
+    }
+    
+    .chat-messages {
+        padding: 1rem;
+    }
+    
+    .message {
+        max-width: 90%;
+        padding: 0.8rem 1rem;
+    }
+    
+    .chat-input-area {
+        padding: 1rem 1.5rem;
+    }
+    
+    #chatInput {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    .chat-input-area button {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    
+    .chat-hints small {
+        font-size: 0.85rem;
+    }
+    
+    .message-header {
+        font-size: 0.85rem;
+    }
+    
+    .message-content {
+        font-size: 0.9rem;
+    }
+}
+
+/* Chatbot Container */
+.chatbot-container {
+    display: flex;
+    flex-direction: column;
+    height: 550px;
+}
+
+/* Chat Messages Area */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+/* Chat Input Area */
+.chat-input-area {
+    padding: 1.2rem 1.5rem;
+    border-top: 1px solid #dee2e6;
+    background-color: white;
+}
+
+/* Chat Messages */
+.message {
+    max-width: 85%;
+    padding: 1rem 1.2rem;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    animation: fadeInUp 0.4s ease-out;
+    position: relative;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-message {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.bot-message {
+    align-self: flex-start;
+    background-color: white;
+    border: 1px solid #e9ecef;
+    border-bottom-left-radius: 5px;
+}
+
+.message-header {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+}
+
+.user-message .message-header {
+    color: rgba(255,255,255,0.9);
+}
+
+.bot-message .message-header {
+    color: #0d6efd;
+}
+
+.message-content {
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.user-message .message-content {
+    color: white;
+}
+
+.bot-message .message-content {
+    color: #333;
+}
+
+/* Chat Input Form */
+#chatForm {
+    align-items: center;
+}
+
+#chatInput {
+    border-radius: 30px;
+    padding: 0.8rem 1.5rem;
+    border: 2px solid #e9ecef;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+#chatInput:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.3rem rgba(13, 110, 253, 0.25);
+}
+
+.chat-input-area button {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    border: none;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.chat-input-area button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Chat Hints */
+.chat-hints {
+    text-align: center;
+}
+
+.chat-hints small {
+    font-size: 0.85rem;
+}
+
+/* Loading indicator for chat */
+.chat-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #0d6efd;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .chatbot-toggle {
+        width: 170px;
+        height: 50px;
+        font-size: 0.95rem;
+        bottom: 20px;
+        right: 20px;
+        padding: 0 18px;
+    }
+    
+    .chatbot-toggle i {
+        font-size: 1.3rem;
+    }
+    
+    .chatbot-container {
+        height: 450px;
+    }
+    
+    .chat-messages {
+        padding: 1rem;
+    }
+    
+    .message {
+        max-width: 90%;
+        padding: 0.8rem 1rem;
+    }
+    
+    .chat-input-area {
+        padding: 1rem 1.5rem;
+    }
+    
+    #chatInput {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    .chat-input-area button {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .chatbot-toggle {
+        width: 150px;
+        height: 48px;
+        font-size: 0.9rem;
+        bottom: 18px;
+        right: 18px;
+        padding: 0 15px;
+    }
+    
+    .chatbot-toggle i {
+        font-size: 1.2rem;
+    }
+    
+    .chatbot-toggle span {
+        font-size: 0.85rem;
+        letter-spacing: 0.3px;
+    }
+    
+    .chatbot-modal .modal-title {
+        font-size: 1.2rem;
+    }
+}
