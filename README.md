@@ -24,11 +24,24 @@ This is a containerized VPS management system with Ollama integration, SQLite, a
 
 ### 1. Install Prerequisites
 
-#### Install Docker
+#### Option A: Using Docker (Recommended)
+
+##### Install Docker
 - **Windows/Mac**: Download and install [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - **Linux**: Install Docker Engine following [official instructions](https://docs.docker.com/engine/install/)
 
-#### Install Ollama
+#### Option B: Manual Installation (Without Docker)
+
+##### Install Python
+- Download and install Python 3.9 or higher from [python.org](https://www.python.org/downloads/)
+- Make sure to check "Add Python to PATH" during installation
+
+##### Install MongoDB
+- **Windows**: Download from [MongoDB](https://www.mongodb.com/try/download/community) or use [Chocolatey](https://chocolatey.org/): `choco install mongodb`
+- **Mac**: Using Homebrew: `brew tap mongodb/brew && brew install mongodb-community`
+- **Linux**: Follow the [official MongoDB installation guide](https://docs.mongodb.com/manual/installation/)
+
+##### Install Ollama
 - **Windows**: Download from [https://ollama.com/download](https://ollama.com/download) (Windows Preview)
 - **Mac**: `brew install ollama` or download from [https://ollama.com/download](https://ollama.com/download)
 - **Linux**: 
@@ -36,7 +49,80 @@ This is a containerized VPS management system with Ollama integration, SQLite, a
   curl -fsSL https://ollama.ai/install.sh | sh
   ```
 
-### 2. Install and Configure Ollama
+### 2. Install Python Dependencies
+
+#### For Docker Setup (No additional installation needed)
+When using Docker, dependencies are automatically installed in the containers via the `requirements.txt` files.
+
+#### For Manual Setup (Without Docker)
+
+##### Backend Dependencies
+1. Navigate to the project root directory:
+   ```bash
+   cd /path/to/your/VPS-Docker
+   ```
+
+2. Create a virtual environment (recommended):
+   ```bash
+   python -m venv venv
+   ```
+
+3. Activate the virtual environment:
+   - **Windows**:
+     ```bash
+     venv\Scripts\activate
+     ```
+   - **Mac/Linux**:
+     ```bash
+     source venv/bin/activate
+     ```
+
+4. Install the required Python packages:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+##### MCP Server Dependencies
+1. Navigate to the MCP server directory:
+   ```bash
+   cd /path/to/your/VPS-Docker/mcp_server
+   ```
+
+2. Install the required Python packages:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+#### Required Python Packages (Backend)
+The main `requirements.txt` file contains:
+- fastapi==0.112.0
+- uvicorn[standard]==0.30.1
+- sqlalchemy==2.0.32
+- pydantic==2.8.2
+- pymyql==1.1.1
+- python-jose[cryptography]==3.3.0
+- passlib[bcrypt]==1.7.4
+- bcrypt==4.0.1
+- python-multipart==0.0.9
+- pymongo==4.8.0
+- motor==3.5.1
+- ollama==0.3.3
+
+#### Required Python Packages (MCP Server)
+The MCP server `requirements.txt` file contains:
+- fastapi==0.112.0
+- uvicorn[standard]==0.30.1
+- sqlalchemy==2.0.32
+- pydantic==2.8.2
+- pymyql==1.1.1
+- python-jose[cryptography]==3.3.0
+- passlib[bcrypt]==1.7.4
+- python-multipart==0.0.9
+- pymongo==4.8.0
+- motor==3.5.1
+- google-generativeai==0.7.2
+
+### 3. Configure and Run Ollama
 
 #### Start Ollama
 ```bash
@@ -50,25 +136,84 @@ ollama pull llama3
 ```
 > **Optional**: You can also use other models like `mistral`, `phi3`, or any other available Ollama model
 
-### 3. Clone and Set Up the Application
+### 4. Clone and Set Up the Application
 
 If you haven't already, clone or copy the project to your local machine and navigate to the project directory:
 ```bash
-cd /path/to/your/VPS-Docker/VPS
+cd /path/to/your/VPS-Docker
 ```
 
-### 4. Build and Run the Application
+### 5. Build and Run the Application
 
-#### Build and Start All Services
+#### Option A: Using Docker (Recommended)
+This is the recommended approach for easy setup and deployment.
+
+##### Build and Start All Services
 ```bash
 docker-compose up --build -d
 ```
 > **Note**: The `-d` flag runs containers in detached mode (background)
 
-#### Alternative: Run in Foreground (to see logs)
+##### Alternative: Run in Foreground (to see logs)
 ```bash
 docker-compose up --build
 ```
+
+#### Option B: Manual Setup (Without Docker)
+
+##### 1. Start MongoDB Service
+Ensure MongoDB is running on your system:
+- **Windows**: Start MongoDB service from Windows Services or run `mongod`
+- **Mac/Linux**: Start with `brew services start mongodb/brew/mongodb-community` or run `mongod`
+
+##### 2. Run the Backend Server
+In a new terminal window, navigate to the project root and activate the virtual environment:
+```bash
+# Navigate to project directory
+cd /path/to/your/VPS-Docker
+
+# Activate virtual environment (Windows)
+venv\Scripts\activate
+# Or on Mac/Linux
+source venv/bin/activate
+
+# Run the backend server
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+##### 3. Run the MCP Server
+In another terminal window:
+```bash
+# Navigate to MCP server directory
+cd /path/to/your/VPS-Docker/mcp_server
+
+# Activate the virtual environment if you're using one
+# (Windows)
+..\venv\Scripts\activate
+# Or on Mac/Linux
+source ../venv/bin/activate
+
+# Run the MCP server
+python -m uvicorn server:app --host 0.0.0.0 --port 8001 --reload
+```
+
+##### 4. Serve the Frontend
+You'll need to serve the frontend files. You can do this in several ways:
+
+###### Option 1: Using Python's built-in server
+```bash
+cd /path/to/your/VPS-Docker/frontend
+python -m http.server 3000
+```
+
+###### Option 2: Using Node.js and http-server (if available)
+```bash
+cd /path/to/your/VPS-Docker/frontend
+npx http-server -p 3000
+```
+
+###### Option 3: Using a local web server like XAMPP or WAMP
+Place the frontend directory in your web server's document root and access via http://localhost:3000/
 
 ### 5. Verify the Application is Running
 
@@ -113,9 +258,16 @@ VPS_Docker/
 ├── docker-compose.yml  # Docker Compose configuration
 ├── Dockerfile          # Backend Docker configuration
 ├── start_servers.py    # Script to start backend and MCP server
-├── requirements.txt    # Python dependencies
+├── requirements.txt    # Python dependencies for the main application
 └── README.md
 ```
+
+## Requirements Files
+
+This project includes two requirements.txt files for managing Python dependencies:
+
+- `requirements.txt` (in project root): Contains dependencies for the main FastAPI backend application
+- `mcp_server/requirements.txt`: Contains dependencies for the MCP server that handles AI and database operations
 
 ## Application Workflow
 
